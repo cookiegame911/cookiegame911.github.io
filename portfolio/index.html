@@ -67,6 +67,9 @@ h2{font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.01em;margin-t
 
 .feat{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);background:var(--bg2);border:1px solid var(--line)}
 .feat .txt{padding:clamp(28px,4vw,56px);align-self:center}
+.feat + .feat{margin-top:28px}
+.feat.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+.feat.rev .thumb{order:2}
 .feat h3{font-size:clamp(26px,2.6vw,38px);line-height:1.15;font-weight:600;margin:14px 0 6px;letter-spacing:-.01em}
 
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:28px}
@@ -112,7 +115,8 @@ footer .copy{margin-top:72px;font-size:12px;color:var(--dim);position:relative}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:900px){
-  .feat{grid-template-columns:1fr}
+  .feat,.feat.rev{grid-template-columns:1fr}
+  .feat.rev .thumb{order:0}
   .grid{grid-template-columns:1fr}
   section.about{grid-template-columns:1fr}
   nav .links a{margin-left:18px}
@@ -184,8 +188,12 @@ footer .copy{margin-top:72px;font-size:12px;color:var(--dim);position:relative}
 
 <script>
 /* Work list: add a new entry here to add a project to the page.
-   files live in media/<id>.mp4, <id>-preview.mp4, <id>.jpg */
+   files live in media/<id>.mp4, <id>-preview.mp4, <id>.jpg
+   hd:true = also media/<id>-4k.mp4, played on large / high-density screens
+   featured:true = shown as a large row above the grid (rows alternate sides) */
 const WORKS = [
+  {id:'twilight-towers', title:'Twilight Towers', role:'VFX Lead / Technical Artist', years:'2024 – 2026 · Fortis Games', dur:'0:47',
+   meta:'Dragon hero ultimates · battle VFX · captured in 4K', tags:['Hero ultimates','Battle VFX','4K'], featured:true, hd:true},
   {id:'legends-reborn', title:'Legends Reborn: Age of Chance', role:'VFX Lead / Technical Artist', years:'2022 – 2024 · Kung Fu Factory', dur:'1:03',
    meta:'Battle VFX · UI VFX · custom shaders · VFX art direction · technical specs', tags:['Battle VFX','UI VFX','Custom shaders','Art direction'], featured:true},
   {id:'pacific-rim', title:'Pacific Rim: Breach Wars', role:'Sr. VFX Artist', years:'2018 · Kung Fu Factory', dur:'0:48',
@@ -200,9 +208,9 @@ const WORKS = [
 
 const play = '<div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div>';
 function thumb(w){return `<div class="thumb"><img src="media/${w.id}.jpg" alt="${w.title}" loading="lazy"><video data-src="media/${w.id}-preview.mp4" muted loop playsinline preload="none"></video>${play}<div class="live">Preview</div><div class="dur">${w.dur}</div></div>`}
-const feat = WORKS.find(w=>w.featured) || WORKS[0];
-document.getElementById('featured').innerHTML = `<article class="item feat rv" data-id="${feat.id}">${thumb(feat)}<div class="txt"><div class="role">${feat.role}</div><h3>${feat.title}</h3><div class="meta">${feat.meta}</div><div class="tagrow">${feat.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="yrs">${feat.years}</div></div></article>`;
-document.getElementById('grid').innerHTML = WORKS.filter(w=>w!==feat).map(w=>`<article class="item card rv" data-id="${w.id}">${thumb(w)}<div class="info"><div class="role">${w.role}</div><h3>${w.title}</h3><div class="meta">${w.meta}</div></div></article>`).join('');
+const feats = WORKS.filter(w=>w.featured); if(!feats.length) feats.push(WORKS[0]);
+document.getElementById('featured').innerHTML = feats.map((feat,i)=>`<article class="item feat${i%2?' rev':''} rv" data-id="${feat.id}">${thumb(feat)}<div class="txt"><div class="role">${feat.role}</div><h3>${feat.title}</h3><div class="meta">${feat.meta}</div><div class="tagrow">${(feat.tags||[]).map(t=>`<span>${t}</span>`).join('')}</div><div class="yrs">${feat.years}</div></div></article>`).join('');
+document.getElementById('grid').innerHTML = WORKS.filter(w=>!feats.includes(w)).map(w=>`<article class="item card rv" data-id="${w.id}">${thumb(w)}<div class="info"><div class="role">${w.role}</div><h3>${w.title}</h3><div class="meta">${w.meta}</div></div></article>`).join('');
 
 // hover preview (desktop) — load the clip only on first hover
 const canHover = matchMedia('(hover:hover)').matches;
@@ -218,7 +226,8 @@ document.querySelectorAll('.item').forEach(it=>{
 // player: single work, or the reel (all works in order)
 const modal=document.getElementById('modal'), player=document.getElementById('player'), hero=document.querySelector('.hero video');
 let idx=0, reel=false;
-function load(){const w=WORKS[idx]; player.src=`media/${w.id}.mp4`; player.poster=`media/${w.id}.jpg`;
+const bigScreen = Math.max(screen.width,screen.height)*(devicePixelRatio||1) >= 2560;   // 4K file only where it shows
+function load(){const w=WORKS[idx]; player.src=`media/${w.id}${w.hd&&bigScreen?'-4k':''}.mp4`; player.poster=`media/${w.id}.jpg`;
   document.getElementById('pTitle').innerHTML=`<small>${reel?`Reel · ${idx+1} / ${WORKS.length}`:w.role}</small>${w.title}`;
   document.getElementById('prev').hidden=!reel||WORKS.length<2; document.getElementById('next').hidden=!reel||WORKS.length<2;
   player.play().catch(()=>{});}
