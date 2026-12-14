@@ -233,8 +233,9 @@ modal.addEventListener('click',e=>{if(e.target===modal)closeP()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeP()});
 
 // share links: /portfolio/#<id> (the share pages in /portfolio/<id>/ land here) opens that work's player
-const shared = WORKS.findIndex(w=>'#'+w.id===location.hash);
-if(shared>=0) openPlayer(shared,false);
+function openFromHash(){ const i=WORKS.findIndex(w=>'#'+w.id===location.hash); if(i>=0) openPlayer(i,false); }
+openFromHash();
+addEventListener('hashchange', openFromHash);   // page already open and only the #id changed
 
 // pause hero when off-screen
 new IntersectionObserver(e=>{ if(modal.classList.contains('open')) return; e[0].isIntersecting?hero.play().catch(()=>{}):hero.pause(); }).observe(document.querySelector('.hero'));
