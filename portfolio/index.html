@@ -134,7 +134,7 @@ footer .copy{margin-top:72px;font-size:12px;color:var(--dim);position:relative}
 <nav id="nav"><a class="logo" href="#top">Sheng Wang</a><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero" id="top">
-  <video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
   <div class="copy">
     <div class="kicker">VFX Lead / Technical Artist</div>
     <h1>Sheng Wang</h1>
@@ -156,7 +156,7 @@ footer .copy{margin-top:72px;font-size:12px;color:var(--dim);position:relative}
   <div class="rv">
     <div class="kicker">About</div>
     <p>18 years in US game studios with 13 shipped titles. I create real-time VFX and custom shaders, set VFX art direction, and keep effects readable and inside performance budgets.</p>
-    <div class="skills"><span>Visual Effects</span><span>Unity</span><span>Shader Graph</span><span>Art Direction</span><span>Performance Optimization</span><span>Technical Documentation</span></div>
+    <div class="skills"><span>Visual Effects</span><span>Unity</span><span>Shader Graph</span><span>VFX Art Direction</span><span>Performance Optimization</span><span>Technical Documentation</span></div>
   </div>
   <div class="tl rv">
     <div class="row"><div class="yr">2026 — Present</div><b>Indie Game Developer / VFX Technical Artist</b><em>Cookie Games</em></div>
@@ -178,7 +178,7 @@ footer .copy{margin-top:72px;font-size:12px;color:var(--dim);position:relative}
 
 <div class="modal" id="modal">
   <div class="box">
-    <video id="player" controls playsinline></video>
+    <video id="player" controls playsinline controlslist="nodownload" disablepictureinpicture></video>
     <div class="bar">
       <div class="ttl" id="pTitle"></div>
       <div class="ctrl"><button id="prev">◀ PREV</button><button id="next">NEXT ▶</button><button id="close">CLOSE ✕</button></div>
@@ -195,7 +195,7 @@ const WORKS = [
   {id:'twilight-towers', title:'Twilight Towers', role:'VFX Lead / Technical Artist', years:'2024 – 2026 · Fortis Games', dur:'0:47',
    meta:'Dragon hero ultimates · battle VFX · captured in 4K', tags:['Hero ultimates','Battle VFX','4K'], featured:true, hd:true},
   {id:'legends-reborn', title:'Legends Reborn: Age of Chance', role:'VFX Lead / Technical Artist', years:'2022 – 2024 · Kung Fu Factory', dur:'1:03',
-   meta:'Battle VFX · UI VFX · custom shaders · VFX art direction · technical specs', tags:['Battle VFX','UI VFX','Custom shaders','Art direction'], featured:true},
+   meta:'Battle VFX · UI VFX · custom shaders · VFX art direction · technical specs', tags:['Battle VFX','UI VFX','Custom shaders','VFX art direction'], featured:true},
   {id:'pacific-rim', title:'Pacific Rim: Breach Wars', role:'Sr. VFX Artist', years:'2018 · Kung Fu Factory', dur:'0:48',
    meta:'In-game VFX · UI VFX'},
   {id:'hotel-transylvania', title:'Hotel Transylvania', role:'Sr. VFX Artist', years:'2018 · Kung Fu Factory', dur:'0:43',
@@ -207,7 +207,7 @@ const WORKS = [
 ];
 
 const play = '<div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div>';
-function thumb(w){return `<div class="thumb"><img src="media/${w.id}.jpg" alt="${w.title}" loading="lazy"><video data-src="media/${w.id}-preview.mp4" muted loop playsinline preload="none"></video>${play}<div class="live">Preview</div><div class="dur">${w.dur}</div></div>`}
+function thumb(w){return `<div class="thumb"><img src="media/${w.id}.jpg" alt="${w.title}" loading="lazy"><video data-src="media/${w.id}-preview.mp4" muted loop playsinline preload="none" disablepictureinpicture></video>${play}<div class="live">Preview</div><div class="dur">${w.dur}</div></div>`}
 const feats = WORKS.filter(w=>w.featured); if(!feats.length) feats.push(WORKS[0]);
 document.getElementById('featured').innerHTML = feats.map((feat,i)=>`<article class="item feat${i%2?' rev':''} rv" data-id="${feat.id}">${thumb(feat)}<div class="txt"><div class="role">${feat.role}</div><h3>${feat.title}</h3><div class="meta">${feat.meta}</div><div class="tagrow">${(feat.tags||[]).map(t=>`<span>${t}</span>`).join('')}</div><div class="yrs">${feat.years}</div></div></article>`).join('');
 document.getElementById('grid').innerHTML = WORKS.filter(w=>!feats.includes(w)).map(w=>`<article class="item card rv" data-id="${w.id}">${thumb(w)}<div class="info"><div class="role">${w.role}</div><h3>${w.title}</h3><div class="meta">${w.meta}</div></div></article>`).join('');
@@ -245,6 +245,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('op
 function openFromHash(){ const i=WORKS.findIndex(w=>'#'+w.id===location.hash); if(i>=0) openPlayer(i,false); }
 openFromHash();
 addEventListener('hashchange', openFromHash);   // page already open and only the #id changed
+
+// no right-click menu on videos (it offers "Save video as" and picture-in-picture)
+addEventListener('contextmenu', e=>{ if(e.target.closest('video')) e.preventDefault(); });
 
 // pause hero when off-screen
 new IntersectionObserver(e=>{ if(modal.classList.contains('open')) return; e[0].isIntersecting?hero.play().catch(()=>{}):hero.pause(); }).observe(document.querySelector('.hero'));
