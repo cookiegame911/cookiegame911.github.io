@@ -223,7 +223,7 @@ function load(){const w=WORKS[idx]; player.src=`media/${w.id}.mp4`; player.poste
   document.getElementById('prev').hidden=!reel||WORKS.length<2; document.getElementById('next').hidden=!reel||WORKS.length<2;
   player.play().catch(()=>{});}
 function openPlayer(i,isReel){idx=i;reel=isReel;modal.classList.add('open');hero.pause();load();}
-function closeP(){modal.classList.remove('open');player.pause();player.removeAttribute('src');player.load();hero.play().catch(()=>{});}
+function closeP(){if(location.hash) history.replaceState(null,'',location.pathname); modal.classList.remove('open');player.pause();player.removeAttribute('src');player.load();hero.play().catch(()=>{});}
 player.addEventListener('ended',()=>{ if(reel && idx<WORKS.length-1){idx++;load();} });
 document.getElementById('reelBtn').onclick=()=>openPlayer(0,true);
 document.getElementById('prev').onclick=()=>{idx=(idx-1+WORKS.length)%WORKS.length;load();};
@@ -231,6 +231,10 @@ document.getElementById('next').onclick=()=>{idx=(idx+1)%WORKS.length;load();};
 document.getElementById('close').onclick=closeP;
 modal.addEventListener('click',e=>{if(e.target===modal)closeP()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeP()});
+
+// share links: /portfolio/#<id> (the share pages in /portfolio/<id>/ land here) opens that work's player
+const shared = WORKS.findIndex(w=>'#'+w.id===location.hash);
+if(shared>=0) openPlayer(shared,false);
 
 // pause hero when off-screen
 new IntersectionObserver(e=>{ if(modal.classList.contains('open')) return; e[0].isIntersecting?hero.play().catch(()=>{}):hero.pause(); }).observe(document.querySelector('.hero'));
