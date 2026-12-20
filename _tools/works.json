@@ -1,0 +1,91 @@
+[
+  {
+    "id": "kana-match-master", "title": "Kana Match Master",
+    "role": "Indie Game Developer / VFX Technical Artist", "years": "2026 · Cookie Games", "dur": "0:40",
+    "meta": "Puzzle game for iPhone and iPad · ink and burn VFX · custom shaders · UI VFX",
+    "tags": ["Unity VFX", "Mobile Game VFX", "Stylized VFX", "UI VFX", "HLSL Shaders"],
+    "featured": true, "portrait": true,
+    "thumb": "kana-match-master-iphone-v2", "preview": "kana-match-master-preview-iphone-v2",
+    "credit": "Music: “Night Cave” and “Rainbows” by Kevin MacLeod (<a href=\"https://incompetech.com\" target=\"_blank\" rel=\"noopener\">incompetech.com</a>), licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, edited",
+    "page": {
+      "summary": "Kana Match Master is a Japanese kana matching puzzle game for iPhone and iPad. Sheng Wang is its indie game developer and VFX technical artist (2026, Cookie Games).",
+      "text": "The game has an ink brush and watercolor look. Ink trails, ink splashes and burning paper are used for gameplay, UI and page transitions.",
+      "studio": "Cookie Games", "date": "2026", "genre": "Puzzle", "platform": "iPhone, iPad", "engine": "Unity 6 (URP)", "vfx": "Ink and burn VFX · UI VFX · custom shaders",
+      "poster": "kana-match-master-poster", "uploaded": "2026-12-20"
+    }
+  },
+  {
+    "id": "twilight-towers", "title": "Twilight Towers",
+    "role": "VFX Lead / Technical Artist", "years": "2024 – 2026 · Fortis Games", "dur": "0:47",
+    "meta": "Dragon hero ultimates · battle VFX · captured in 4K",
+    "tags": ["Unity VFX", "Mobile Game VFX", "Stylized VFX", "Character Ability VFX", "Real-Time VFX"],
+    "featured": true, "hd": true,
+    "page": {
+      "summary": "Sheng Wang was VFX Lead / Technical Artist on Twilight Towers (2024 – 2026, Fortis Games), a mobile game made in Unity.",
+      "text": "This video shows the ultimate skills of the dragon heroes in battle, captured in 4K.",
+      "studio": "Fortis Games", "date": "2024 – 2026", "platform": "Mobile", "engine": "Unity", "vfx": "Dragon hero ultimates · battle VFX",
+      "uploaded": "2026-12-14"
+    }
+  },
+  {
+    "id": "legends-reborn", "title": "Legends Reborn: Age of Chance",
+    "role": "VFX Lead / Technical Artist", "years": "2022 – 2024 · Kung Fu Factory", "dur": "1:03",
+    "meta": "Battle VFX · UI VFX · custom shaders · VFX art direction · technical specs",
+    "tags": ["Unity VFX", "PC Game VFX", "Stylized VFX", "Shader Graph", "UI VFX", "VFX Art Direction"],
+    "featured": true,
+    "page": {
+      "summary": "Sheng Wang was VFX Lead / Technical Artist on Legends Reborn: Age of Chance (2022 – 2024, Kung Fu Factory), a PC card game made in Unity.",
+      "text": "The work covers battle VFX, UI VFX, custom shaders made in Unity Shader Graph, VFX art direction and technical specs.",
+      "studio": "Kung Fu Factory", "date": "2022 – 2024", "genre": "Card game", "platform": "PC", "engine": "Unity",
+      "uploaded": "2026-12-14"
+    }
+  },
+  {
+    "id": "pacific-rim", "title": "Pacific Rim: Breach Wars",
+    "role": "Sr. VFX Artist", "years": "2018 · Kung Fu Factory", "dur": "0:48",
+    "meta": "In-game VFX · UI VFX",
+    "tags": ["Unity VFX", "Mobile Game VFX", "Character Ability VFX", "UI VFX", "Real-Time VFX"],
+    "page": {
+      "summary": "Sheng Wang was Sr. VFX Artist on Pacific Rim: Breach Wars (2018, Kung Fu Factory), a puzzle RPG for iOS and Android made in Unity.",
+      "text": "The work covers in-game VFX and UI VFX: Jaeger and Kaiju skills, hits, and effects on the puzzle board.",
+      "studio": "Kung Fu Factory", "date": "2018", "genre": "Puzzle RPG", "platform": "iOS, Android", "engine": "Unity",
+      "uploaded": "2026-12-14"
+    }
+  },
+  {
+    "id": "hotel-transylvania", "title": "Hotel Transylvania",
+    "role": "Sr. VFX Artist", "years": "2018 · Kung Fu Factory", "dur": "0:43",
+    "meta": "In-game VFX · UI VFX · environment VFX",
+    "tags": ["Unity VFX", "Mobile Game VFX", "Stylized VFX", "UI VFX", "Environment VFX"],
+    "page": {
+      "summary": "Sheng Wang was Sr. VFX Artist on Hotel Transylvania (2018, Kung Fu Factory), a puzzle game for iOS and Android made in Unity.",
+      "text": "The work covers in-game VFX, UI VFX and environment VFX: character skills, block clears and power-ups.",
+      "studio": "Kung Fu Factory", "date": "2018", "genre": "Puzzle", "platform": "iOS, Android", "engine": "Unity",
+      "uploaded": "2026-12-14"
+    }
+  },
+  {
+    "id": "card-wars-kingdom", "title": "Adventure Time: Card Wars Kingdom",
+    "role": "Sr. VFX Artist", "years": "2016 · Kung Fu Factory", "dur": "2:07",
+    "meta": "In-game VFX · UI VFX",
+    "tags": ["Unity VFX", "Mobile Game VFX", "Stylized VFX", "UI VFX", "Real-Time VFX"],
+    "page": {
+      "summary": "Sheng Wang was Sr. VFX Artist on Adventure Time: Card Wars Kingdom (2016, Kung Fu Factory), a card game for mobile and PC made in Unity.",
+      "text": "The work covers in-game VFX and UI VFX: spells, creature effects, turn and victory screens. The last part of the video is from the earlier game, Card Wars (2014).",
+      "studio": "Kung Fu Factory", "date": "2016", "genre": "Card game", "platform": "Mobile, PC", "engine": "Unity",
+      "uploaded": "2026-12-14"
+    }
+  },
+  {
+    "id": "supremacy-mma", "title": "Supremacy MMA (PS3)",
+    "role": "VFX Artist", "years": "2011 · Kung Fu Factory", "dur": "0:33",
+    "meta": "Battle VFX · blood · sweat · bruises · environment VFX",
+    "tags": ["Console Game VFX", "Realistic VFX", "Blood VFX", "Environment VFX", "Real-Time VFX"],
+    "page": {
+      "summary": "Sheng Wang was VFX Artist on Supremacy MMA (2011, Kung Fu Factory), a fighting game for PS3 and Xbox 360 made in Sony PhyreEngine.",
+      "text": "The work covers realistic combat VFX: blood, sweat, bruises and swelling, plus environment VFX.",
+      "studio": "Kung Fu Factory", "date": "2011", "genre": "Fighting", "platform": "PS3, Xbox 360", "engine": "Sony PhyreEngine",
+      "uploaded": "2026-12-14"
+    }
+  }
+]

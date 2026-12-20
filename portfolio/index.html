@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sheng Wang — VFX Lead / Technical Artist</title>
-<meta name="description" content="Sheng Wang — real-time VFX and custom shaders. 18 years in US game studios, 13 shipped titles.">
+<title>Sheng Wang — VFX Lead / Technical Artist, Real-Time Game VFX</title>
+<meta name="description" content="Sheng Wang is a VFX Lead / Technical Artist who makes real-time VFX and custom shaders for games in Unity. 18 years in US game studios, 13 shipped titles.">
+<link rel="canonical" href="https://cookiegame911.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cookiegame911.github.io/portfolio/">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Sheng Wang — VFX Lead / Technical Artist">
 <meta property="og:description" content="18 years in US game studios · 13 shipped titles">
 <meta property="og:image" content="https://cookiegame911.github.io/portfolio/media/legends-reborn.jpg">
+<!-- BUILD:ld -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "@id": "https://cookiegame911.github.io/portfolio/", "url": "https://cookiegame911.github.io/portfolio/", "name": "Sheng Wang — VFX Lead / Technical Artist", "inLanguage": "en", "mainEntity": {"@id": "https://cookiegame911.github.io/portfolio/#person"}}, {"@type": "Person", "@id": "https://cookiegame911.github.io/portfolio/#person", "name": "Sheng Wang", "url": "https://cookiegame911.github.io/portfolio/", "jobTitle": "VFX Lead / Technical Artist", "email": "gwangmarc@gmail.com", "sameAs": ["https://www.linkedin.com/in/sheng-wang-2b592712/"], "worksFor": {"@type": "Organization", "name": "Cookie Games"}, "description": "18 years in US game studios with 13 shipped titles. Real-time VFX and custom shaders.", "knowsAbout": ["Real-time VFX", "Visual effects for games", "Custom shaders", "Unity", "Shader Graph", "VFX art direction", "Performance optimization", "Technical documentation"]}, {"@type": "ItemList", "name": "Selected Work", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kana Match Master", "url": "https://cookiegame911.github.io/portfolio/kana-match-master/"}, {"@type": "ListItem", "position": 2, "name": "Twilight Towers", "url": "https://cookiegame911.github.io/portfolio/twilight-towers/"}, {"@type": "ListItem", "position": 3, "name": "Legends Reborn: Age of Chance", "url": "https://cookiegame911.github.io/portfolio/legends-reborn/"}, {"@type": "ListItem", "position": 4, "name": "Pacific Rim: Breach Wars", "url": "https://cookiegame911.github.io/portfolio/pacific-rim/"}, {"@type": "ListItem", "position": 5, "name": "Hotel Transylvania", "url": "https://cookiegame911.github.io/portfolio/hotel-transylvania/"}, {"@type": "ListItem", "position": 6, "name": "Adventure Time: Card Wars Kingdom", "url": "https://cookiegame911.github.io/portfolio/card-wars-kingdom/"}, {"@type": "ListItem", "position": 7, "name": "Supremacy MMA (PS3)", "url": "https://cookiegame911.github.io/portfolio/supremacy-mma/"}]}]}</script>
+<!-- /BUILD:ld -->
 <style>
 :root{
   --bg:#06070a; --bg2:#0c0e13; --line:#1a1d25; --text:#eef0f4; --mute:#9aa0ad; --dim:#5f6572;
@@ -45,7 +52,7 @@ section.work{padding:120px var(--pad) 0}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
 h2{font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.01em;margin-top:10px}
 
-.thumb{position:relative;overflow:hidden;background:#000;aspect-ratio:16/9;cursor:pointer}
+.thumb{display:block;position:relative;overflow:hidden;background:#000;aspect-ratio:16/9;cursor:pointer}
 .thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s,opacity .4s}
 .thumb img{filter:saturate(.9) brightness(.82)}
 .thumb video{opacity:0}
@@ -75,6 +82,10 @@ h2{font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.01em;margin-t
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:28px}
 .card .info{padding:18px 2px 6px}
 .card h3{font-size:20px;font-weight:600;margin-top:8px}
+.item h3 a{transition:color .2s}
+.item h3 a:hover{color:var(--accent)}
+.more-link{color:var(--accent);white-space:nowrap}
+.more-link:hover{text-decoration:underline}
 .more{text-align:center;margin-top:48px;color:var(--dim);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 
 section.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px);margin:140px var(--pad) 0;padding-top:72px;border-top:1px solid var(--line)}
@@ -153,8 +164,21 @@ footer .copy{margin-top:72px;font-size:12px;color:var(--dim);position:relative}
   <div class="head rv">
     <div><div class="kicker">Portfolio</div><h2>Selected Work</h2></div>
   </div>
-  <div id="featured"></div>
-  <div class="grid" id="grid"></div>
+  <div id="featured">
+<!-- BUILD:featured -->
+    <article class="item feat rv" data-id="kana-match-master"><a class="thumb" href="kana-match-master/"><img src="media/kana-match-master-iphone-v2.jpg" alt="Kana Match Master VFX by Sheng Wang" loading="lazy"><video data-src="media/kana-match-master-preview-iphone-v2.mp4" muted loop playsinline preload="none" disablepictureinpicture></video><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div><div class="live">Preview</div><div class="dur">0:40</div></a><div class="txt"><div class="role">Indie Game Developer / VFX Technical Artist</div><h3><a href="kana-match-master/">Kana Match Master</a></h3><div class="meta">Puzzle game for iPhone and iPad · ink and burn VFX · custom shaders · UI VFX <a class="more-link" href="kana-match-master/" aria-label="More about Kana Match Master">…more</a></div><div class="tagrow"><span>Unity VFX</span><span>Mobile Game VFX</span><span>Stylized VFX</span><span>UI VFX</span><span>HLSL Shaders</span></div><div class="yrs">2026 · Cookie Games</div></div></article>
+    <article class="item feat rev rv" data-id="twilight-towers"><a class="thumb" href="twilight-towers/"><img src="media/twilight-towers.jpg" alt="Twilight Towers VFX by Sheng Wang" loading="lazy"><video data-src="media/twilight-towers-preview.mp4" muted loop playsinline preload="none" disablepictureinpicture></video><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div><div class="live">Preview</div><div class="dur">0:47</div></a><div class="txt"><div class="role">VFX Lead / Technical Artist</div><h3><a href="twilight-towers/">Twilight Towers</a></h3><div class="meta">Dragon hero ultimates · battle VFX · captured in 4K <a class="more-link" href="twilight-towers/" aria-label="More about Twilight Towers">…more</a></div><div class="tagrow"><span>Unity VFX</span><span>Mobile Game VFX</span><span>Stylized VFX</span><span>Character Ability VFX</span><span>Real-Time VFX</span></div><div class="yrs">2024 – 2026 · Fortis Games</div></div></article>
+    <article class="item feat rv" data-id="legends-reborn"><a class="thumb" href="legends-reborn/"><img src="media/legends-reborn.jpg" alt="Legends Reborn: Age of Chance VFX by Sheng Wang" loading="lazy"><video data-src="media/legends-reborn-preview.mp4" muted loop playsinline preload="none" disablepictureinpicture></video><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div><div class="live">Preview</div><div class="dur">1:03</div></a><div class="txt"><div class="role">VFX Lead / Technical Artist</div><h3><a href="legends-reborn/">Legends Reborn: Age of Chance</a></h3><div class="meta">Battle VFX · UI VFX · custom shaders · VFX art direction · technical specs <a class="more-link" href="legends-reborn/" aria-label="More about Legends Reborn: Age of Chance">…more</a></div><div class="tagrow"><span>Unity VFX</span><span>PC Game VFX</span><span>Stylized VFX</span><span>Shader Graph</span><span>UI VFX</span><span>VFX Art Direction</span></div><div class="yrs">2022 – 2024 · Kung Fu Factory</div></div></article>
+<!-- /BUILD:featured -->
+  </div>
+  <div class="grid" id="grid">
+<!-- BUILD:grid -->
+    <article class="item card rv" data-id="pacific-rim"><a class="thumb" href="pacific-rim/"><img src="media/pacific-rim.jpg" alt="Pacific Rim: Breach Wars VFX by Sheng Wang" loading="lazy"><video data-src="media/pacific-rim-preview.mp4" muted loop playsinline preload="none" disablepictureinpicture></video><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div><div class="live">Preview</div><div class="dur">0:48</div></a><div class="info"><div class="role">Sr. VFX Artist</div><h3><a href="pacific-rim/">Pacific Rim: Breach Wars</a></h3><div class="meta">In-game VFX · UI VFX <a class="more-link" href="pacific-rim/" aria-label="More about Pacific Rim: Breach Wars">…more</a></div><div class="tagrow"><span>Unity VFX</span><span>Mobile Game VFX</span><span>Character Ability VFX</span><span>UI VFX</span><span>Real-Time VFX</span></div></div></article>
+    <article class="item card rv" data-id="hotel-transylvania"><a class="thumb" href="hotel-transylvania/"><img src="media/hotel-transylvania.jpg" alt="Hotel Transylvania VFX by Sheng Wang" loading="lazy"><video data-src="media/hotel-transylvania-preview.mp4" muted loop playsinline preload="none" disablepictureinpicture></video><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div><div class="live">Preview</div><div class="dur">0:43</div></a><div class="info"><div class="role">Sr. VFX Artist</div><h3><a href="hotel-transylvania/">Hotel Transylvania</a></h3><div class="meta">In-game VFX · UI VFX · environment VFX <a class="more-link" href="hotel-transylvania/" aria-label="More about Hotel Transylvania">…more</a></div><div class="tagrow"><span>Unity VFX</span><span>Mobile Game VFX</span><span>Stylized VFX</span><span>UI VFX</span><span>Environment VFX</span></div></div></article>
+    <article class="item card rv" data-id="card-wars-kingdom"><a class="thumb" href="card-wars-kingdom/"><img src="media/card-wars-kingdom.jpg" alt="Adventure Time: Card Wars Kingdom VFX by Sheng Wang" loading="lazy"><video data-src="media/card-wars-kingdom-preview.mp4" muted loop playsinline preload="none" disablepictureinpicture></video><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div><div class="live">Preview</div><div class="dur">2:07</div></a><div class="info"><div class="role">Sr. VFX Artist</div><h3><a href="card-wars-kingdom/">Adventure Time: Card Wars Kingdom</a></h3><div class="meta">In-game VFX · UI VFX <a class="more-link" href="card-wars-kingdom/" aria-label="More about Adventure Time: Card Wars Kingdom">…more</a></div><div class="tagrow"><span>Unity VFX</span><span>Mobile Game VFX</span><span>Stylized VFX</span><span>UI VFX</span><span>Real-Time VFX</span></div></div></article>
+    <article class="item card rv" data-id="supremacy-mma"><a class="thumb" href="supremacy-mma/"><img src="media/supremacy-mma.jpg" alt="Supremacy MMA (PS3) VFX by Sheng Wang" loading="lazy"><video data-src="media/supremacy-mma-preview.mp4" muted loop playsinline preload="none" disablepictureinpicture></video><div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div><div class="live">Preview</div><div class="dur">0:33</div></a><div class="info"><div class="role">VFX Artist</div><h3><a href="supremacy-mma/">Supremacy MMA (PS3)</a></h3><div class="meta">Battle VFX · blood · sweat · bruises · environment VFX <a class="more-link" href="supremacy-mma/" aria-label="More about Supremacy MMA (PS3)">…more</a></div><div class="tagrow"><span>Console Game VFX</span><span>Realistic VFX</span><span>Blood VFX</span><span>Environment VFX</span><span>Real-Time VFX</span></div></div></article>
+<!-- /BUILD:grid -->
+  </div>
 </section>
 
 <section class="about" id="about">
@@ -193,36 +217,18 @@ footer .copy{margin-top:72px;font-size:12px;color:var(--dim);position:relative}
 </div>
 
 <script>
-/* Work list: add a new entry here to add a project to the page.
-   files live in media/<id>.mp4, <id>-preview.mp4, <id>.jpg
-   portrait:true = vertical video, player box turns 9:16 · credit = music credit line under the title
-   thumb = other file name for the thumbnail and share image (default <id>)
-   preview = other file name for the hover preview (default <id>-preview)
-   hd:true = also media/<id>-4k.mp4, played on large / high-density screens
-   featured:true = shown as a large row above the grid (rows alternate sides) */
+/* Work list: edit _tools/works.json, then run python3 -I _tools/build_site.py (it fills every BUILD block) */
+/* BUILD:works */
 const WORKS = [
-  {id:'kana-match-master', title:'Kana Match Master', role:'Indie Game Developer / VFX Technical Artist', years:'2026 · Cookie Games', dur:'0:40',
-   meta:'Puzzle game for iPhone and iPad · ink and burn VFX · custom shaders · UI VFX', tags:['Ink VFX','Burn VFX','UI VFX','Custom shaders'], featured:true, portrait:true, thumb:'kana-match-master-iphone-v2', preview:'kana-match-master-preview-iphone-v2',
-   credit:'Music: “Night Cave” and “Rainbows” by Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, edited'},
-  {id:'twilight-towers', title:'Twilight Towers', role:'VFX Lead / Technical Artist', years:'2024 – 2026 · Fortis Games', dur:'0:47',
-   meta:'Dragon hero ultimates · battle VFX · captured in 4K', tags:['Hero ultimates','Battle VFX','4K'], featured:true, hd:true},
-  {id:'legends-reborn', title:'Legends Reborn: Age of Chance', role:'VFX Lead / Technical Artist', years:'2022 – 2024 · Kung Fu Factory', dur:'1:03',
-   meta:'Battle VFX · UI VFX · custom shaders · VFX art direction · technical specs', tags:['Battle VFX','UI VFX','Custom shaders','VFX art direction'], featured:true},
-  {id:'pacific-rim', title:'Pacific Rim: Breach Wars', role:'Sr. VFX Artist', years:'2018 · Kung Fu Factory', dur:'0:48',
-   meta:'In-game VFX · UI VFX'},
-  {id:'hotel-transylvania', title:'Hotel Transylvania', role:'Sr. VFX Artist', years:'2018 · Kung Fu Factory', dur:'0:43',
-   meta:'In-game VFX · UI VFX · environment VFX'},
-  {id:'card-wars-kingdom', title:'Adventure Time: Card Wars Kingdom', role:'Sr. VFX Artist', years:'2016 · Kung Fu Factory', dur:'2:07',
-   meta:'In-game VFX · UI VFX'},
-  {id:'supremacy-mma', title:'Supremacy MMA (PS3)', role:'VFX Artist', years:'2011 · Kung Fu Factory', dur:'0:33',
-   meta:'Battle VFX · blood · sweat · bruises · environment VFX'},
+  {"id": "kana-match-master", "title": "Kana Match Master", "role": "Indie Game Developer / VFX Technical Artist", "portrait": true, "thumb": "kana-match-master-iphone-v2", "credit": "Music: “Night Cave” and “Rainbows” by Kevin MacLeod (<a href=\"https://incompetech.com\" target=\"_blank\" rel=\"noopener\">incompetech.com</a>), licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, edited"},
+  {"id": "twilight-towers", "title": "Twilight Towers", "role": "VFX Lead / Technical Artist", "hd": true},
+  {"id": "legends-reborn", "title": "Legends Reborn: Age of Chance", "role": "VFX Lead / Technical Artist"},
+  {"id": "pacific-rim", "title": "Pacific Rim: Breach Wars", "role": "Sr. VFX Artist"},
+  {"id": "hotel-transylvania", "title": "Hotel Transylvania", "role": "Sr. VFX Artist"},
+  {"id": "card-wars-kingdom", "title": "Adventure Time: Card Wars Kingdom", "role": "Sr. VFX Artist"},
+  {"id": "supremacy-mma", "title": "Supremacy MMA (PS3)", "role": "VFX Artist"}
 ];
-
-const play = '<div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div>';
-function thumb(w){return `<div class="thumb"><img src="media/${w.thumb||w.id}.jpg" alt="${w.title}" loading="lazy"><video data-src="media/${w.preview||w.id+'-preview'}.mp4" muted loop playsinline preload="none" disablepictureinpicture></video>${play}<div class="live">Preview</div><div class="dur">${w.dur}</div></div>`}
-const feats = WORKS.filter(w=>w.featured); if(!feats.length) feats.push(WORKS[0]);
-document.getElementById('featured').innerHTML = feats.map((feat,i)=>`<article class="item feat${i%2?' rev':''} rv" data-id="${feat.id}">${thumb(feat)}<div class="txt"><div class="role">${feat.role}</div><h3>${feat.title}</h3><div class="meta">${feat.meta}</div><div class="tagrow">${(feat.tags||[]).map(t=>`<span>${t}</span>`).join('')}</div><div class="yrs">${feat.years}</div></div></article>`).join('');
-document.getElementById('grid').innerHTML = WORKS.filter(w=>!feats.includes(w)).map(w=>`<article class="item card rv" data-id="${w.id}">${thumb(w)}<div class="info"><div class="role">${w.role}</div><h3>${w.title}</h3><div class="meta">${w.meta}</div></div></article>`).join('');
+/* /BUILD:works */
 
 // hover preview (desktop) — load the clip only on first hover
 const canHover = matchMedia('(hover:hover)').matches;
@@ -232,7 +238,6 @@ document.querySelectorAll('.item').forEach(it=>{
     it.addEventListener('mouseenter',()=>{ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}); it.classList.add('on'); });
     it.addEventListener('mouseleave',()=>{ v.pause(); it.classList.remove('on'); });
   }
-  it.querySelector('.thumb').addEventListener('click',()=>openPlayer(WORKS.findIndex(w=>w.id===it.dataset.id), false));
 });
 
 // player: single work, or the reel (all works in order)
