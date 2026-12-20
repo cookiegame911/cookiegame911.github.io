@@ -35,7 +35,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title} — {name} VFX">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{site}media/{id}.jpg">
+<meta property="og:image" content="{site}media/{thumb}.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:url" content="{site}{id}/">
@@ -51,6 +51,6 @@ for w in works:
     d = os.path.join(ROOT, 'portfolio', w['id'])
     os.makedirs(d, exist_ok=True)
     e = {k: html.escape(v.replace("\\'", "'"), quote=True) for k, v in w.items()}
-    page = TEMPLATE.format(title=e['title'], desc=f"{e['role']} · {e['meta']}", id=w['id'], site=SITE, name=NAME)
+    page = TEMPLATE.format(title=e['title'], desc=f"{e['role']} · {e['meta']}", id=w['id'], thumb=w.get('thumb', w['id']), site=SITE, name=NAME)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page)
     print(f"{SITE}{w['id']}/")

@@ -103,6 +103,11 @@ footer .copy{margin-top:72px;font-size:12px;color:var(--dim);position:relative}
 .modal.open{display:flex}
 .modal .box{width:min(1280px,100%);position:relative}
 .modal video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.modal.portrait .box{width:min(100%,max(320px,calc((100dvh - 2*var(--pad) - 120px)*9/16)))}
+.modal.portrait video{aspect-ratio:9/16;max-height:calc(100dvh - 2*var(--pad) - 120px)}
+.modal .credit{flex-basis:100%;color:var(--mute);font-size:12px;line-height:1.5}
+.modal .credit[hidden]{display:none}
+.modal .credit a{text-decoration:underline}
 .modal .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px}
 .modal .ttl{font-size:15px;font-weight:600}.modal .ttl small{display:block;color:var(--accent);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px;font-weight:600}
 .modal .ctrl{display:flex;gap:8px}
@@ -182,6 +187,7 @@ footer .copy{margin-top:72px;font-size:12px;color:var(--dim);position:relative}
     <div class="bar">
       <div class="ttl" id="pTitle"></div>
       <div class="ctrl"><button id="prev">◀ PREV</button><button id="next">NEXT ▶</button><button id="close">CLOSE ✕</button></div>
+      <div class="credit" id="pCredit" hidden></div>
     </div>
   </div>
 </div>
@@ -189,9 +195,15 @@ footer .copy{margin-top:72px;font-size:12px;color:var(--dim);position:relative}
 <script>
 /* Work list: add a new entry here to add a project to the page.
    files live in media/<id>.mp4, <id>-preview.mp4, <id>.jpg
+   portrait:true = vertical video, player box turns 9:16 · credit = music credit line under the title
+   thumb = other file name for the thumbnail and share image (default <id>)
+   preview = other file name for the hover preview (default <id>-preview)
    hd:true = also media/<id>-4k.mp4, played on large / high-density screens
    featured:true = shown as a large row above the grid (rows alternate sides) */
 const WORKS = [
+  {id:'kana-match-master', title:'Kana Match Master', role:'Indie Game Developer / VFX Technical Artist', years:'2026 · Cookie Games', dur:'0:40',
+   meta:'Puzzle game for iPhone and iPad · ink and burn VFX · custom shaders · UI VFX', tags:['Ink VFX','Burn VFX','UI VFX','Custom shaders'], featured:true, portrait:true, thumb:'kana-match-master-iphone-v2', preview:'kana-match-master-preview-iphone-v2',
+   credit:'Music: “Night Cave” and “Rainbows” by Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, edited'},
   {id:'twilight-towers', title:'Twilight Towers', role:'VFX Lead / Technical Artist', years:'2024 – 2026 · Fortis Games', dur:'0:47',
    meta:'Dragon hero ultimates · battle VFX · captured in 4K', tags:['Hero ultimates','Battle VFX','4K'], featured:true, hd:true},
   {id:'legends-reborn', title:'Legends Reborn: Age of Chance', role:'VFX Lead / Technical Artist', years:'2022 – 2024 · Kung Fu Factory', dur:'1:03',
@@ -207,7 +219,7 @@ const WORKS = [
 ];
 
 const play = '<div class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div>';
-function thumb(w){return `<div class="thumb"><img src="media/${w.id}.jpg" alt="${w.title}" loading="lazy"><video data-src="media/${w.id}-preview.mp4" muted loop playsinline preload="none" disablepictureinpicture></video>${play}<div class="live">Preview</div><div class="dur">${w.dur}</div></div>`}
+function thumb(w){return `<div class="thumb"><img src="media/${w.thumb||w.id}.jpg" alt="${w.title}" loading="lazy"><video data-src="media/${w.preview||w.id+'-preview'}.mp4" muted loop playsinline preload="none" disablepictureinpicture></video>${play}<div class="live">Preview</div><div class="dur">${w.dur}</div></div>`}
 const feats = WORKS.filter(w=>w.featured); if(!feats.length) feats.push(WORKS[0]);
 document.getElementById('featured').innerHTML = feats.map((feat,i)=>`<article class="item feat${i%2?' rev':''} rv" data-id="${feat.id}">${thumb(feat)}<div class="txt"><div class="role">${feat.role}</div><h3>${feat.title}</h3><div class="meta">${feat.meta}</div><div class="tagrow">${(feat.tags||[]).map(t=>`<span>${t}</span>`).join('')}</div><div class="yrs">${feat.years}</div></div></article>`).join('');
 document.getElementById('grid').innerHTML = WORKS.filter(w=>!feats.includes(w)).map(w=>`<article class="item card rv" data-id="${w.id}">${thumb(w)}<div class="info"><div class="role">${w.role}</div><h3>${w.title}</h3><div class="meta">${w.meta}</div></div></article>`).join('');
@@ -227,7 +239,8 @@ document.querySelectorAll('.item').forEach(it=>{
 const modal=document.getElementById('modal'), player=document.getElementById('player'), hero=document.querySelector('.hero video');
 let idx=0, reel=false;
 const bigScreen = Math.max(screen.width,screen.height)*(devicePixelRatio||1) >= 2560;   // 4K file only where it shows
-function load(){const w=WORKS[idx]; player.src=`media/${w.id}${w.hd&&bigScreen?'-4k':''}.mp4`; player.poster=`media/${w.id}.jpg`;
+function load(){const w=WORKS[idx]; player.src=`media/${w.id}${w.hd&&bigScreen?'-4k':''}.mp4`; player.poster=w.portrait?'':`media/${w.thumb||w.id}.jpg`; modal.classList.toggle('portrait',!!w.portrait);
+  const credit=document.getElementById('pCredit'); credit.innerHTML=w.credit||''; credit.hidden=!w.credit;
   document.getElementById('pTitle').innerHTML=`<small>${reel?`Reel · ${idx+1} / ${WORKS.length}`:w.role}</small>${w.title}`;
   document.getElementById('prev').hidden=!reel||WORKS.length<2; document.getElementById('next').hidden=!reel||WORKS.length<2;
   player.play().catch(()=>{});}
